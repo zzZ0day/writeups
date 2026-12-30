@@ -11,15 +11,16 @@ Colección de write-ups de máquinas de hacking resueltas en **entornos de labor
 | Máquina | Plataforma | Dificultad | Técnicas clave | Write-up |
 |---|---|---|---|---|
 | **BaluJump** | DockerLabs | Medio | SSTI (Jinja2) · RCE · fuga de credenciales · privesc por grupo `docker` | [📄 PDF](./BaluJump%20Write-up.pdf) |
+| **Toctou** | DockerLabs | Medio | File upload · race condition (TOCTOU) · polyglot PHP · reverse shell · PATH hijacking (cron) | [📄 PDF](./Toctou%20Write-up.pdf) |
 
 ---
 
 ## 🧰 Herramientas y conceptos que vas a ver
 
 - **Reconocimiento:** `nmap`, `gobuster`
-- **Explotación web:** Server-Side Template Injection (SSTI) en Jinja2/Flask → RCE
-- **Post-explotación:** fuga de secretos vía variables de entorno, reutilización de credenciales
-- **Escalada de privilegios:** abuso del grupo `docker` para llegar a `root`
+- **Explotación web:** SSTI en Jinja2/Flask → RCE · subida de archivos con race condition (TOCTOU) y polyglot PHP
+- **Post-explotación:** fuga de secretos vía variables de entorno, reverse shells
+- **Escalada de privilegios:** abuso del grupo `docker`, secuestro de `$PATH` en cron de root
 
 ---
 
